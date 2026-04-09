@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Chat Bot</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== Sidebar ===== -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <span class="logo">RAG Chat Bot</span>
+    </div>
+
+    <!-- Upload area -->
+    <section class="upload-section">
+      <h3>문서 업로드</h3>
+      <label id="drop-zone" for="file-input">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 16V4m0 0L8 8m4-4l4 4"/>
+          <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+        </svg>
+        <span id="drop-label">PDF / TXT 파일을 끌어다 놓거나 클릭</span>
+        <input type="file" id="file-input" accept=".pdf,.txt,.md,.csv" hidden />
+      </label>
+      <div id="upload-status" class="upload-status hidden"></div>
+    </section>
+
+    <!-- Document list -->
+    <section class="doc-list-section">
+      <h3>지식베이스 <span id="doc-count" class="badge">0</span></h3>
+      <ul id="doc-list"></ul>
+    </section>
+
+    <button id="clear-chat" class="btn-ghost">대화 초기화</button>
+  </aside>
+
+  <!-- ===== Main chat area ===== -->
+  <main id="chat-main">
+    <div id="messages" role="log" aria-live="polite">
+      <div class="welcome">
+        <h2>안녕하세요!</h2>
+        <p>문서를 업로드하고 질문해 보세요.<br/>문서 없이도 일반 질문에 답할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <form id="input-form">
+      <div class="input-row">
+        <textarea
+          id="user-input"
+          placeholder="메시지를 입력하세요… (Enter: 전송 / Shift+Enter: 줄바꿈)"
+          rows="1"
+          maxlength="4000"
+        ></textarea>
+        <button type="submit" id="send-btn" aria-label="전송">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

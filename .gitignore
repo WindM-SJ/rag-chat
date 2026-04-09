@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+
+# Runtime data
+uploads/
+data/
+*.log
+
+# Vector DB (regenerated on first run)
+claude plan/chroma_db/
+
+# Test artifacts
+test-01-initial.png
+claude plan/screenshot-*.png
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE / tools
+.claude/
+.playwright-mcp/
